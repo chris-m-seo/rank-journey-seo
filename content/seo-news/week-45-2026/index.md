@@ -46,7 +46,7 @@ This week alone: [up to four ads per query](https://seroundtable.com/google-ai-m
 OpenAI, Google, Microsoft and Anthropic [back a shared robots.txt token](https://ppc.land/google-microsoft-openai-and-anthropic-back-one-ai-training-opt-out/), `__usage_ai-training`. It covers training only, not search or grounding, and rollouts run into 2027. Decide your stance on how AI uses your content before implementing the robots.txt token.
 
 ## 8. Spam and quality
-Google published [SAFE, an AI-agent spam detector](https://searchenginejournal.com/google-has-deployed-a-new-ai-spam-detector-called-safe/590918). [AI-generated Facebook pages indexed at scale](https://seroundtable.com/facebook-answers-google-42467.html) (6 million+ at the time of writing) look like a scaled content abuse target. The helpful content guidance now warns against fabricated creator profiles.
+Google published [SAFE, an AI-agent spam detector](https://searchenginejournal.com/google-has-deployed-a-new-ai-spam-detector-called-safe/590918). [AI-generated Facebook pages indexed at scale](https://seroundtable.com/facebook-answers-google-42467.html) (6 million+ at the time of writing) look like a scaled content abuse target. Google’s [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) warns against fabricated creator profiles (a change reportedly made on 1 October).
 
 ## Next steps for the week ahead
 
