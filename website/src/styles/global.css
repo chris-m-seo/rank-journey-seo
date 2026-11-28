@@ -525,9 +525,3 @@ a:hover {
 		max-width: 40rem;
 	}
 }
-
-.year-heading {
-	margin: 2.5rem 0 0.5rem;
-	font-size: 1.25rem;
-	color: var(--muted, #5a5a5a);
-}

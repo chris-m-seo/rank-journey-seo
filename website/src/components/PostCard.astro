@@ -1,47 +1,21 @@
 ---
-import {
-	formatDate,
-	formatWeekRange,
-	getNewsThumbnailUrl,
-	getThumbnailUrl,
-	newsHref,
-	postHref,
-	NEWS_THUMBNAIL_ALT,
-	type BlogPost,
-	type NewsPost,
-} from '../lib/posts';
+import { formatDate, getThumbnailUrl, postHref, type BlogPost } from '../lib/posts';
 
 interface Props {
-	post: BlogPost | NewsPost;
+	post: BlogPost;
 }
 
 const { post } = Astro.props;
-const isNews = post.collection === 'news';
-const href = isNews ? newsHref(post) : postHref(post);
-const thumbUrl = isNews ? getNewsThumbnailUrl(post) : getThumbnailUrl(post);
-const thumbAlt = isNews
-	? (post.data.thumbnailAlt ?? NEWS_THUMBNAIL_ALT)
-	: (post.data.thumbnailAlt ?? '');
+const thumbUrl = getThumbnailUrl(post);
 ---
 
-<a class:list={['post-card', thumbUrl && 'post-card--has-thumb']} href={href}>
+<a class:list={['post-card', thumbUrl && 'post-card--has-thumb']} href={postHref(post)}>
 	<div class="post-card__body">
 		<p class="post-card__meta">
-			{isNews ? (
-				<>
-					<time datetime={post.data.weekStart.toISOString()}>
-						{formatWeekRange(post.data.weekStart, post.data.weekEnd)}
-					</time>
-					{' · News'}
-				</>
-			) : (
-				<>
-					<time datetime={post.data.pubDate.toISOString()}>
-						{formatDate(post.data.pubDate)}
-					</time>
-					{post.data.type === 'news' ? ' · News' : ' · Guide'}
-				</>
-			)}
+			<time datetime={post.data.pubDate.toISOString()}>
+				{formatDate(post.data.pubDate)}
+			</time>
+			{post.data.type === 'news' ? ' · News' : ' · Guide'}
 		</p>
 		<h2 class="post-card__title">{post.data.title}</h2>
 		<p class="post-card__excerpt">{post.data.description}</p>
@@ -50,7 +24,7 @@ const thumbAlt = isNews
 		<div class="post-card__thumb">
 			<img
 				src={thumbUrl}
-				alt={thumbAlt}
+				alt={post.data.thumbnailAlt ?? ''}
 				width="150"
 				height="100"
 			/>

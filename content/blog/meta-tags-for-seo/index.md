@@ -3,7 +3,7 @@ title: "Meta Tags for SEO: How to Fix Low Clicks"
 seoTitle: "How to Optimise Your Meta Tags for SEO"
 description: "Impressions but no clicks? Learn how to fix your meta tags for SEO with simple meta title and description templates you can copy today."
 pubDate: 2026-10-24
-updatedDate: 2026-10-24
+updatedDate: 2026-11-28
 author: "Chris M"
 type: guide
 tags: ["seo"]
@@ -174,6 +174,32 @@ In my experience, Bing Webmaster Tools is especially quick to flag duplicate met
 
 Include a hook or reason to entice people to click through to your page. Don't say *"This page is about potatoes"*. Say something like, *"Do you love hot, golden, crispy roast potatoes? Grab our recipe to make fluffy and perfectly seasoned roasties... that are also super easy to make!".* Give searchers a tangible reason to click onto your page.
 
+## **Do meta keywords matter for SEO?**
+
+No. Google does not use the meta keywords tag for ranking.
+
+If you've followed older SEO advice, you may have been told to fill in a "keywords" box for every page. That advice is out of date.
+
+The meta keywords tag is a line of code in your HTML head section that lists the words you want a page to rank for. 
+
+It looks like this:
+
+```html
+<meta name="keywords" content="roast potatoes, crispy roast potatoes, potato recipe">
+```
+
+Years ago, and by years ago I’m talking about the early 2000s, search engines paid attention to the meta keywords tag. 
+
+Then, as is usually the way in SEO, people took advantage and stuffed it with every keyword they could think of. 
+
+[Google confirmed back in 2009](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag) that it doesn't use the keywords meta tag to determine web rankings.
+
+When it comes to meta keywords best practices, there isn't much to remember. Essentially, you don’t need to add a meta keywords tag to your page. Spend your time writing a good meta title and meta description instead.
+
+Those are the two tags that show up in search results and help people decide whether to click through to your page.
+
+Once someone clicks through and lands on your page, the importance of your H1 takes over. You can read our page on [how to write a good H1 tag](https://www.rankjourneyseo.com/articles/optimise-h1-tags-for-seo/) to help you improve your on-page titles.
+
 ## **What does a good meta title and meta description look like?**
 
 You now know the details when it comes to meta titles and meta descriptions. Here's how you can put that information into practice on your next product page or blog post.
@@ -250,6 +276,7 @@ On Shopify, your homepage title and description live under Online Store, then Pr
 - Short-tail vs long-tail matters for the stage of the journey. 
 - Meta descriptions aren’t a ranking factor. But they still matter. 
 - A hook and a call to action make a description worth clicking.
+- Google ignores the meta keywords tag.
 
 ## **Final Words**
 
