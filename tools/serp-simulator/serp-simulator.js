@@ -5,7 +5,7 @@ const F = {q:$('q'), bTitle:$('bTitle'), bDesc:$('bDesc'), title:$('title'), des
 const STORE = 'rj-serp-v3';
 // Approximate cut-off widths in pixels. Google does not publish them.
 const LIM = {
-  desktop:{t:600, tf:'20px Arial', d:960, df:'14px Arial'},
+  desktop:{t:600, tf:'20px Arial', d:920, df:'14px Arial'},
   mobile:{t:640, tf:'18px Arial', d:780, df:'14px Arial'}
 };
 const STOP = new Set('the and for with you your how what why are can our from that this into near best a an to of in on is it or at by'.split(' '));
