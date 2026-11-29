@@ -1,0 +1,91 @@
+---
+import './serp-simulator.css';
+---
+
+<div class="serp-tool is-wide" id="serp-tool">
+	<noscript><p>This tool needs JavaScript to run.</p></noscript>
+
+	<div class="serp-workspace">
+		<section class="serp-panel" aria-label="Your page details">
+			<div class="serp-pg serp-span">
+				<label for="serp-q">What would someone type into Google?<span class="serp-hint">The search you want this page to show up for</span></label>
+				<input id="serp-q" autocomplete="off" />
+			</div>
+			<div class="serp-pg is-before" id="serp-beforeBox">
+				<p class="serp-colhead">Before <span>what Google shows now</span></p>
+				<label for="serp-bTitle">Current page title<span class="serp-hint">The headline Google shows for your page now</span></label>
+				<textarea id="serp-bTitle" rows="3"></textarea>
+				<div class="serp-count" id="serp-btc"></div>
+				<label for="serp-bDesc">Current description<span class="serp-hint">The text Google shows underneath it now</span></label>
+				<textarea id="serp-bDesc" rows="4"></textarea>
+				<div class="serp-count" id="serp-bdc"></div>
+			</div>
+			<div class="serp-pg is-after">
+				<p class="serp-colhead" id="serp-afterHead">After <span>your new version</span></p>
+				<label for="serp-title">Page title<span class="serp-hint">The blue clickable headline (your "meta title")</span></label>
+				<textarea id="serp-title" rows="3"></textarea>
+				<div class="serp-count" id="serp-tc"></div>
+				<label for="serp-desc">Description<span class="serp-hint">The grey text underneath (your "meta description")</span></label>
+				<textarea id="serp-desc" rows="4"></textarea>
+				<div class="serp-count" id="serp-dc"></div>
+			</div>
+			<div class="serp-pg serp-span">
+				<div class="serp-pair">
+					<div><label for="serp-site">Business or site name</label><input id="serp-site" autocomplete="off" /></div>
+					<div><label for="serp-url">Page address (URL)</label><input id="serp-url" inputmode="url" autocomplete="off" /></div>
+				</div>
+				<div class="serp-presets">
+					<span>Not sure where to start? Load an example:</span>
+					<button type="button" id="serp-weak">A weak one</button>
+					<button type="button" id="serp-strong">A strong one</button>
+					<button type="button" id="serp-pairEx">Before and after</button>
+					<button type="button" id="serp-clear">Clear</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="serp-stage" aria-label="Google preview">
+			<div class="serp-stagebar">
+				<div class="serp-seg" role="group" aria-label="View">
+					<button type="button" id="serp-mSingle" aria-pressed="false">Single</button>
+					<button type="button" id="serp-mCompare" aria-pressed="true">Before vs after</button>
+				</div>
+				<div class="serp-seg" role="group" aria-label="Device">
+					<button type="button" id="serp-dDesk" aria-pressed="true">Desktop</button>
+					<button type="button" id="serp-dMob" aria-pressed="false">Mobile</button>
+				</div>
+				<label class="serp-switch" id="serp-othersWrap" hidden><input type="checkbox" id="serp-others" checked /> Show other results</label>
+			</div>
+			<div id="serp-preview"></div>
+			<p class="serp-note"><span id="serp-sampleNote">Other results are made-up samples. </span>Cut-off points are estimated from pixel widths, so treat this preview as a close guide rather than a guarantee.</p>
+			<div class="serp-meters">
+				<div><b id="serp-tlab">Title width</b><span class="serp-m" id="serp-tm"></span><div class="serp-track"><div class="serp-fill" id="serp-tf"></div></div></div>
+				<div><b id="serp-dlab">Description width</b><span class="serp-m" id="serp-dm"></span><div class="serp-track"><div class="serp-fill" id="serp-df"></div></div></div>
+			</div>
+			<p class="serp-hidden" role="status" id="serp-status"></p>
+		</section>
+	</div>
+
+	<div class="serp-changes" id="serp-changes"></div>
+
+	<section class="serp-check" aria-label="Checklist">
+		<div>
+			<div class="serp-score" id="serp-score"></div>
+			<p class="serp-was" id="serp-was"></p>
+			<h2 id="serp-verdict">Checklist</h2>
+			<p>Each tick is something that helps people spot your page and choose it over the others.</p>
+		</div>
+		<ul class="serp-list" id="serp-list"></ul>
+	</section>
+
+	<section class="serp-codeblock" aria-label="Code">
+		<h2>Happy with it? Grab the code</h2>
+		<p>Paste this into your page's head. If you use Shopify, WordPress (Yoast or Rank Math) or Squarespace, copy your title and description from the boxes above into the SEO fields instead.</p>
+		<button type="button" class="serp-primary" id="serp-copy">Copy code</button>
+		<pre><code id="serp-code"></code></pre>
+	</section>
+</div>
+
+<script>
+	import './serp-simulator.js';
+</script>

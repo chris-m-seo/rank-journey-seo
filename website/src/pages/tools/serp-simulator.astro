@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SerpSimulator from '../../../../tools/serp-simulator/SerpSimulator.astro';
+import { graph, organizationNode, webApplicationNode } from '../../lib/schema';
+
+const title = 'SERP Simulator: Free Google Snippet Preview Tool';
+const description =
+	'Preview how your page title and meta description could look in Google on desktop and mobile, and compare before and after. Free to use, no sign-up.';
+const url = new URL('/tools/serp-simulator/', Astro.site).href;
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={graph([
+		organizationNode(),
+		webApplicationNode({ url, name: 'SERP Simulator', description }),
+	])}
+>
+	<section class="page wrap">
+		<p class="kicker">Free SEO Tool</p>
+		<h1 class="page-title">SERP Simulator</h1>
+		<p class="lede">
+			Type your page title and description and see how they could look in
+			Google search, before you hit publish. No SEO know-how needed.
+		</p>
+
+		<SerpSimulator />
+
+		<!-- Explainer -->
+		<div class="prose tool-explainer">
+			<h2>Why pixels, not characters?</h2>
+			<p>Google doesn't cut titles off after 60 characters. It cuts them when they run out of room, around 600 pixels on desktop. A "W" takes up far more space than an "i", so two titles the same length can behave completely differently.</p>
+			<p>If your title gets chopped, or looks spammy, Google may rewrite it for you. A clear title with the search words near the front, and a description that gives a reason to click, is how you turn impressions into visits.</p>
+		</div>
+	</section>
+</BaseLayout>

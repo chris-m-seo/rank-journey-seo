@@ -71,6 +71,25 @@ export function articleNode(input: {
 	};
 }
 
+export function webApplicationNode(input: {
+	url: string;
+	name: string;
+	description: string;
+}) {
+	return {
+		'@type': 'WebApplication',
+		'@id': `${input.url}#app`,
+		name: input.name,
+		description: input.description,
+		url: input.url,
+		applicationCategory: 'BusinessApplication',
+		operatingSystem: 'Any',
+		inLanguage: 'en-GB',
+		isAccessibleForFree: true,
+		publisher: { '@id': organizationId },
+	};
+}
+
 export function graph(nodes: Record<string, unknown>[]) {
 	return {
 		'@context': 'https://schema.org',
