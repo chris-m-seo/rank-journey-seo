@@ -3,7 +3,7 @@ title: "Meta Tags for SEO: How to Fix Low Clicks"
 seoTitle: "How to Optimise Your Meta Tags for SEO"
 description: "Impressions but no clicks? Learn how to fix your meta tags for SEO with simple meta title and description templates you can copy today."
 pubDate: 2026-10-24
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 author: "Chris M"
 type: guide
 tags: ["seo"]
@@ -79,7 +79,7 @@ When I say the meta title is short, you have roughly 45 to 60 characters, or aro
 
 Each character has its own pixel width. For example, a 'W' is wider than an 'I'. So a title tag containing 'W' 60 times would be too wide, but a title containing 'I' 60 times would fit. 
 
-I was sad enough to test this individual character width limit in the past using a SERP simulator. I can confirm that a lower case 'W' fits 41 times, and a lower case 'I' fits 134 times. (It was a slow day.)
+I was sad enough to test this individual character width limit in the past [using a SERP simulator](/tools/serp-simulator/). I can confirm that a lower case 'W' fits 41 times, and a lower case 'I' fits 134 times. (It was a slow day.)
 
 Because of this, there's not an exact number for your meta title to follow. As a rule of thumb, using around 45 to 60 characters is the sweet spot to avoid truncation.
 
