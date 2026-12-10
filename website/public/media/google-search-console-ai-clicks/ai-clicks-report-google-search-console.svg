@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 100" role="img">
+  <title>AI clicks report in Google Search Console</title>
+  <rect width="150" height="100" fill="#000"/>
+  <rect x="30" y="14" width="90" height="62" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+  <rect x="42" y="27" width="66" height="8" fill="#ee5f23"/>
+  <rect x="42" y="41" width="52" height="8" fill="#fff"/>
+  <rect x="42" y="55" width="38" height="8" fill="#fff"/>
+  <polygon points="96,32 96,46 99.6,42.8 105.8,42.2" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
