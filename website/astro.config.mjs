@@ -6,6 +6,10 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
 	site: 'https://www.rankjourneyseo.com',
 	trailingSlash: 'always',
+	// GitHub Pages cannot send a 301, so Astro writes a small redirect page instead.
+	redirects: {
+		'/about/': '/about-rank-journey-seo/',
+	},
 	integrations: [sitemap()],
 	vite: {
 		server: {

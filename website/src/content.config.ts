@@ -29,4 +29,21 @@ const blog = defineCollection({
 	}),
 });
 
-export const collections = { blog };
+// Standalone pages such as About. Each is a folder: content/pages/<slug>/index.md.
+// Unlike articles, pages have no date, author or draft flag, and they are not listed on Home or Articles.
+const pages = defineCollection({
+	loader: glob({
+		pattern: '**/[^_]*.{md,mdx}',
+		base: '../content/pages',
+		generateId: ({ entry }) =>
+			entry.replace(/\/index\.mdx?$/, '').replace(/\.mdx?$/, ''),
+	}),
+	schema: z.object({
+		title: z.string(),
+		seoTitle: z.string().optional(),
+		description: z.string(),
+		updatedDate: z.coerce.date().optional(),
+	}),
+});
+
+export const collections = { blog, pages };
