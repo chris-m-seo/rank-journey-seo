@@ -10,7 +10,12 @@ export default defineConfig({
 	redirects: {
 		'/about/': '/about-rank-journey-seo/',
 	},
-	integrations: [sitemap()],
+	// The legal pages are noindex, so they stay out of the sitemap too.
+	integrations: [
+		sitemap({
+			filter: (page) => !/\/(privacy-policy|terms-of-use)\/$/.test(page),
+		}),
+	],
 	vite: {
 		server: {
 			fs: {

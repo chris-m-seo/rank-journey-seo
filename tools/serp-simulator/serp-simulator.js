@@ -131,7 +131,7 @@ function scalePreview(){
 let announce;
 function render(){
   const v = {}; for (const k in F) v[k] = F[k].value.replace(/\s+/g, ' ').trim();
-  try { localStorage.setItem(STORE, JSON.stringify({...v, mode})); } catch (e) {}
+  try { sessionStorage.setItem(STORE, JSON.stringify({...v, mode})); } catch (e) {}
   const L = LIM[device], Q = v.q || 'your search';
   const A = listing(v, v.title, v.desc), CA = evaluate(v.title, v.desc, v.q, A.t, A.d);
   const search = '<div class="serp-qbar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + esc(Q) + '</div>';
@@ -225,7 +225,9 @@ $('copy').addEventListener('click', async e => {
 window.addEventListener('resize', scalePreview);
 
 let saved = null;
-try { saved = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
+// Inputs are kept only for the life of the tab (sessionStorage); clear anything an earlier version saved long-term.
+try { localStorage.removeItem(STORE); } catch (e) {}
+try { saved = JSON.parse(sessionStorage.getItem(STORE)); } catch (e) {}
 if (saved && (saved.title || saved.desc || saved.bTitle)) example(saved, saved.mode === 'single' ? 'single' : 'compare');
 else example(EX.pair, 'compare');
 if (document.fonts) document.fonts.ready.then(render);

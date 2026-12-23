@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, organizationNode } from '../lib/schema';
+
+const entry = await getEntry('pages', 'terms-of-use');
+if (!entry) {
+	throw new Error('Missing content/pages/terms-of-use/index.md');
+}
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+	title={entry.data.title}
+	seoTitle={entry.data.seoTitle}
+	description={entry.data.description}
+	jsonLd={graph([organizationNode()])}
+	noindex
+>
+	<section class="page">
+		<div class="measure">
+			<p class="kicker">Legal</p>
+			<h1 class="page-title">{entry.data.title}</h1>
+			<div class="prose">
+				<Content />
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	import '../scripts/reveal-email.js';
+</script>
